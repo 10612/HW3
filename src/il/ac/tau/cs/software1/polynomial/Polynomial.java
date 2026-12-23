@@ -63,7 +63,7 @@ public class Polynomial {
 	public void setCoefficient(int n, double c) {
 		if (n > degree) {
 			double[] coefficients = new double[n + 1];
-			for (int i = 0; i < this.coefficients.length; i++) {
+			for (int i = 0; i <= degree; i++) {
 				coefficients[i] = this.coefficients[i];
 			}
 			this.coefficients = coefficients;
