@@ -25,12 +25,15 @@ public class Polynomial {
 	 */
 	public Polynomial(double[] coefficients) {
 		this.coefficients = coefficients.clone();
+		this.degree = findDegree();
+	}
 
+	private int findDegree() {
 		int degree = coefficients.length - 1;
 		while (degree > 0 && coefficients[degree] == 0.0) {
 			degree--;
 		}
-		this.degree = degree;
+		return degree;
 	}
 
 	/*
