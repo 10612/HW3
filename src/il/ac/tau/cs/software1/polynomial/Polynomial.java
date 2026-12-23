@@ -61,7 +61,21 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public void setCoefficient(int n, double c) {
-		// TODO (Question 2): implement
+		if (n > degree) {
+			double[] coefficients = new double[n + 1];
+			for (int i = 0; i < this.coefficients.length; i++) {
+				coefficients[i] = this.coefficients[i];
+			}
+			this.coefficients = coefficients;
+			degree = n;
+		}
+
+		this.coefficients[n] = c;
+
+		if (n == degree && c == 0.0) {
+			degree = this.findDegree();
+		}
+
 	}
 
 	/*
