@@ -113,7 +113,7 @@ public class Polynomial {
 		for (int i = 0; i <= degree; i++) {
 			y += coefficients[i] * Math.pow(x, i);
 		}
-		
+
 		return y;
 	}
 
@@ -125,8 +125,12 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		// TODO (Question 5): implement
-		return null;
+		Polynomial derivative = new Polynomial();
+		for (int i = 1; i <= degree; i++) {
+			derivative.setCoefficient(i - 1, coefficients[i] * i);
+		}
+		
+		return derivative;
 	}
 
 	/*
