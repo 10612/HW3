@@ -24,17 +24,12 @@ public class Polynomial {
 	 * @post: later changes to the given array do not change this polynomial
 	 */
 	public Polynomial(double[] coefficients) {
-		double[] clonedCoefficients = new double[coefficients.length];
-		int degree = 0;
+		this.coefficients = coefficients.clone();
 
-		for (int i = 0; i < coefficients.length; i++) {
-			clonedCoefficients[i] = coefficients[i];
-			if (coefficients[i] != 0.0) {
-				degree = i;
-			}
+		int degree = coefficients.length - 1;
+		while (degree > 0 && coefficients[degree] == 0.0) {
+			degree--;
 		}
-
-		this.coefficients = clonedCoefficients;
 		this.degree = degree;
 	}
 
